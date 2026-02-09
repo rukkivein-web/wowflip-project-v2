@@ -1,0 +1,209 @@
+<!-- Low Resolution Info Modal -->
+    <div class="modal" id="lowResModal">
+        <div class="modal-content resolution-info-modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Resolution Notice</h3>
+                <button class="modal-close" onclick="closeModal('lowResModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="resolution-info-subtitle">We do not support this resolution.</p>
+                <p>This interface may not display optimally at this resolution. For the best experience, please use a display of at least 1920×1080.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('lowResModal')">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Servers Modal -->
+    <div class="modal" id="serversModal">
+        <div class="servers-modal-wrapper">
+            <div class="server-region-tabs">
+                <button class="server-region-tab active" id="serverTabEU" onclick="switchServerRegion('eu')"><span class="nickel-text">EU</span></button>
+                <button class="server-region-tab" id="serverTabUS" onclick="switchServerRegion('us')"><span class="nickel-text">US</span></button>
+            </div>
+            <div class="servers-modal-frame">
+            <div class="modal-content servers-modal-content" id="serversModalContent">
+            <div class="modal-header">
+                <h3 class="modal-title">SELECT SERVERS</h3>
+                <button class="modal-close" onclick="closeModal('serversModal')">×</button>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-bottom: 1rem; align-items: center;">
+                <input type="text" class="server-search" id="serverSearch" placeholder="Search servers..." oninput="filterServers()" style="flex: 1; margin-bottom: 0;">
+                <button class="btn sort-cycle-btn server-modal-btn" id="serverSortBtn" onclick="cycleServerSort()">
+                    <img src="assets/sortaz.svg" class="sort-btn-icon" id="serverSortIcon" alt="">
+                </button>
+            </div>
+
+            <div class="server-selection-wrapper">
+                <div class="server-selection" id="serverSelection">
+                    <div class="loading">Loading servers...</div>
+                </div>
+            </div>
+
+            <div class="server-actions server-actions-row">
+                <button class="btn server-modal-btn" onclick="selectAllServers()">SELECT ALL</button>
+                <button class="btn server-modal-btn" onclick="deselectAllServers()">DESELECT ALL</button>
+                <button class="btn server-modal-btn" id="showSelectedBtn2" onclick="toggleShowSelected()">SHOW SELECTED</button>
+            </div>
+            <div class="server-actions-save">
+                <button class="btn btn-primary server-save-btn" onclick="applyServerSelection()">SAVE</button>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content settings-modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">SETTINGS</h3>
+                <button class="modal-close" onclick="closeModal('settingsModal')">×</button>
+            </div>
+
+            <div class="settings-tabs">
+                <button class="settings-tab active" id="settingsTabExplorer" onclick="switchSettingsTab('explorer')">EXPLORER</button>
+                <button class="settings-tab" id="settingsTabTracker" onclick="switchSettingsTab('tracker')">TRACKER</button>
+            </div>
+
+            <div class="settings-tab-content" id="settingsContentExplorer">
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="explorerShowItemIcon" checked onchange="saveExplorerShowIcon()">
+                        <span>SHOW ITEM ICONS</span>
+                    </label>
+                    <p class="setting-description">Display icons in item list</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="explorerShowAvgPrice" checked onchange="saveExplorerShowAvgPrice()">
+                        <span>SHOW AVERAGE PRICE</span>
+                    </label>
+                    <p class="setting-description">Average price column</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="explorerShowMaxPrice" checked onchange="saveExplorerShowMaxPrice()">
+                        <span>SHOW MAX PRICE</span>
+                    </label>
+                    <p class="setting-description">Maximum price column</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="explorerShowProfit" checked onchange="saveExplorerShowProfit()">
+                        <span>SHOW PROFIT COLUMN</span>
+                    </label>
+                    <p class="setting-description">Profit percentage in item list</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="explorerClickOpensNewTab" onchange="saveExplorerClickOpensNewTab()">
+                        <span>CLICK ITEM TO OPEN IN NEW TAB</span>
+                    </label>
+                    <p class="setting-description">When clicking item, automatically open in new tab and hide the NEW TAB button</p>
+                </div>
+            </div>
+
+            <div class="settings-tab-content" id="settingsContentTracker" style="display:none;">
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="showSafePrice" checked onchange="saveSafePriceSettings()">
+                        <span>SHOW SAFE PRICE</span>
+                    </label>
+                    <p class="setting-description">Safe price column visibility</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="showDifferenceColumn" checked onchange="saveDifferenceSettings()">
+                        <span>SHOW DIFFERENCE</span>
+                    </label>
+                    <p class="setting-description">Price difference column</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="showNeutralServers" checked onchange="saveNeutralServersSettings()">
+                        <span>SHOW NEUTRAL & NO-LISTING</span>
+                    </label>
+                    <p class="setting-description">Display neutral and unlisted servers</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="showBulkPurchase" checked onchange="saveBulkPurchaseSettings()">
+                        <span>SHOW BULK PURCHASE INPUT</span>
+                    </label>
+                    <p class="setting-description">Quantity selector next to BUY</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">SAFE PRICE (%)</label>
+                    <input type="number" class="setting-input" id="safePricePercent" value="20" min="0">
+                </div>
+            </div>
+
+            <!-- Common settings always visible below the tabbed content -->
+            <hr class="settings-separator">
+            <div class="settings-common-always" id="settingsContentCommon">
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="pricesInKFormat" onchange="savePricesInKFormat()">
+                        <span>SHOW PRICES IN K FORMAT</span>
+                    </label>
+                    <p class="setting-description">Display prices as 10K, 100K instead of full numbers</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">PROFIT THRESHOLD (%)</label>
+                    <input type="number" class="setting-input" id="profitThreshold" value="15" min="0">
+                    <p class="setting-description">Highlight threshold for profit %</p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">ROW HEIGHT</label>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input type="range" class="setting-slider" id="serverRowHeight" min="30" max="100" value="70" step="5" oninput="updateRowHeightPreview()">
+                        <span id="rowHeightValue" style="min-width: 45px; color: var(--text-secondary); font-size: 0.85rem;">70px</span>
+                    </div>
+                    <div id="rowHeightPreview" class="row-height-preview" style="margin-top: 0.5rem;">
+                        <div class="preview-row">
+                            <div class="preview-icon"><img src="assets/icon.svg" alt="" class="preview-icon-img"></div>
+                            <div class="preview-server">Silvermoon</div>
+                            <div class="preview-price"><div class="price-inner-container"><span class="gold-display"><span class="gold-amount">99,999</span><img src="assets/gold-coin.svg" class="gold-icon" alt=""></span></div></div>
+                            <button class="btn buy-btn preview-buy-btn" disabled>BUY</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button class="btn" onclick="closeAllTabs()">CLOSE TABS</button>
+                <button class="btn btn-danger" onclick="clearCache()">CLEAR CACHE</button>
+                <button class="btn btn-primary" onclick="saveSettings()">SAVE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sell to Server Modal -->
+    <div class="modal" id="sellServerModal">
+        <div class="modal-content sell-modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">SELECT SELL SERVER</h3>
+                <button class="modal-close" onclick="closeModal('sellServerModal')">×</button>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-bottom: 1rem; align-items: center;">
+                <input type="text" class="server-search" id="sellServerSearch" placeholder="Search servers..." oninput="filterSellServers()" style="flex: 1; margin-bottom: 0;">
+                <button class="btn sort-cycle-btn" id="sellSortBtn" onclick="cycleSellSort()">
+                    <img src="assets/sortaz.svg" class="sort-btn-icon" id="sellSortIcon" alt="">
+                </button>
+            </div>
+
+            <div class="sell-server-selection" id="sellServerSelection">
+                <div class="loading">Loading servers...</div>
+            </div>
+
+            <div class="server-actions">
+                <button class="btn btn-primary" onclick="confirmSellToInventory()">CONFIRM</button>
+                <button class="btn" onclick="closeModal('sellServerModal')">CANCEL</button>
+            </div>
+        </div>
+    </div>
+

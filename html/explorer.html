@@ -1,0 +1,52 @@
+<!-- EXPLORER PAGE -->
+    <div class="page-content" id="explorerPage">
+        <div class="content-area" id="contentAreaExplorer">
+            <div class="card">
+                <div class="tabs-container tabs-container--above-header">
+                    <div class="tabs" id="itemTabsExplorer"></div>
+                </div>
+                <div class="card-header">
+                    <h2 class="card-title">EXPLORE ITEMS</h2>
+                    <div class="header-refresh-wrap">
+                        <div class="refresh-info-row">
+                            <div class="refresh-cooldown-badge" id="explorerRefreshCooldownBadge"></div>
+                            <div class="refresh-credit-wrap">
+                                <div class="refresh-credit-badge" id="explorerRefreshCreditBadge">0 credits left.</div>
+                                <button class="refresh-credit-add-btn" type="button" title="Add credit">+</button>
+                            </div>
+                            <span class="item-showcase-info-icon" data-tooltip="Flipforge's database from the Auction House is updated every 10 to 60 minutes, so each refresh you make does not update the price, it only checks whether our database has been updated or not.">
+                                <img src="assets/info.svg" alt="" class="item-showcase-info-icon-img">
+                            </span>
+                            <button class="item-showcase-refresh-btn" id="explorerRefreshBtn" onclick="refreshCurrentItem()" title="Refresh">
+                                <img src="assets/refresh.svg" class="item-showcase-refresh-icon" alt="">
+                            </button>
+                        </div>
+                        <div class="refresh-message" id="explorerRefreshMessage"></div>
+                    </div>
+                </div>
+                <div id="explorerContents">
+                    <div class="price-grid price-grid--filters" id="explorerPriceGrid">
+                        <div class="price-stat"><div class="price-label">MIN PRICE</div><div class="price-value price-value-left" id="explorerFilterMinPrice">-</div></div>
+                        <div class="price-stat"><div class="price-label">DAILY RATE</div><div class="price-value price-value-left" id="explorerFilterDailyRate">-</div></div>
+                        <div class="price-stat"><div class="price-label">EXPANSION</div><div class="price-value price-value-left" id="explorerFilterExpansion">-</div></div>
+                        <div class="price-stat"><div class="price-label">TYPES</div><div class="price-value price-value-left" id="explorerFilterTypes">-</div></div>
+                    </div>
+                    <div class="item-explore-list-header" id="explorerListHeader">
+                        <div class="sortable" onclick="sortExplorerList('name')">ITEM <span class="explorer-sort-indicator" id="explorer-sort-name"></span></div>
+                        <div class="sortable" onclick="sortExplorerList('minPrice')">MIN PRICE <span class="explorer-sort-indicator" id="explorer-sort-minPrice"></span></div>
+                        <div class="sortable explorer-max-col" id="explorerMaxHeader" onclick="sortExplorerList('maxPrice')">MAX PRICE <span class="explorer-sort-indicator" id="explorer-sort-maxPrice"></span></div>
+                        <div class="sortable explorer-avg-col" id="explorerAvgHeader" onclick="sortExplorerList('avgPrice')">AVG PRICE <span class="explorer-sort-indicator" id="explorer-sort-avgPrice"></span></div>
+                        <div class="sortable explorer-profit-col" id="explorerProfitHeader" onclick="sortExplorerList('profit')">PROFIT <span class="explorer-sort-indicator" id="explorer-sort-profit"></span></div>
+                        <div class="sortable explorer-daily-rate-col" onclick="sortExplorerList('dailyRate')">DAILY RATE <span class="explorer-sort-indicator" id="explorer-sort-dailyRate"></span></div>
+                        <div id="explorerActionsHeader">ACTIONS</div>
+                    </div>
+                    <div id="itemExploreList">
+                        <div class="empty-state-small">
+                            <div class="empty-state-small-icon">📋</div>
+                            <p>Apply filters to see items</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

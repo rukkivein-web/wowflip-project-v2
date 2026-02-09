@@ -1,0 +1,36 @@
+<!-- ── Shopping List Drawer ── -->
+    <div class="drawer drawer--shopping" id="drawerShopping">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">SHOPPING LIST</h2>
+            </div>
+            <div class="shopping-controls">
+                <select class="shopping-filter" id="shoppingFilter" onchange="renderShoppingList()">
+                    <option value="all">All Servers</option>
+                </select>
+                <select class="shopping-filter" id="shoppingSort" onchange="changeShoppingSort()">
+                    <option value="date">Date Added</option>
+                    <option value="server">Server (A-Z)</option>
+                    <option value="server-desc">Server (Z-A)</option>
+                    <option value="item">Item (A-Z)</option>
+                    <option value="item-desc">Item (Z-A)</option>
+                    <option value="price">Price (Low-High)</option>
+                    <option value="price-desc">Price (High-Low)</option>
+                </select>
+                <label class="inventory-toggle">
+                    <input type="checkbox" id="stackShoppingItems" onchange="renderShoppingList()">
+                    <span>STACK ALL</span>
+                </label>
+            </div>
+            <div id="shoppingTotalValue" class="inventory-total-value empty-value">
+                <div class="total-value-label">TOTAL<br>SHOPPING<br>VALUE</div>
+                <div class="total-value-amount"><span class="gold-display">0<img src="assets/gold-coin.svg" class="gold-icon" alt=""></span></div>
+            </div>
+            <div id="shoppingList">
+                <div class="empty-state-small">
+                    <div class="empty-state-small-icon">🛒</div>
+                    <p>No items in shopping list</p>
+                </div>
+            </div>
+        </div>
+    </div>

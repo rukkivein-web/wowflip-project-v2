@@ -1,0 +1,84 @@
+--- main_original.css	2026-02-05 06:15:41.701563140 +0000
++++ main.css	2026-02-05 06:15:41.701563140 +0000
+@@ -711,10 +711,10 @@
+         }
+ 
+         /* Tek bir panel açıldığında - sadece piksel margin */
+-        .content-area.push-right  { margin-left: 390px; }
+-        .content-area.push-left   { margin-right: 390px; }
+-        .content-area.push-right-expanded  { margin-left: 760px; }
+-        .content-area.push-left-expanded   { margin-right: 760px; }
++        .content-area.push-right  { margin-left: 290px; }
++        .content-area.push-left   { margin-right: 290px; }
++        .content-area.push-right-expanded  { margin-left: 530px; }
++        .content-area.push-left-expanded   { margin-right: 530px; }
+         
+         /* Hiçbir panel açık değilse: %20 + %20 (default) */
+         
+@@ -727,14 +727,14 @@
+         .content-area.push-left-expanded:not(.push-right):not(.push-right-expanded) { margin-left: 0; }
+         
+         /* İki taraf da tek sütun açıksa: sadece piksel margin */
+-        .content-area.push-right.push-left { margin-left: 390px; margin-right: 390px; }
++        .content-area.push-right.push-left { margin-left: 290px; margin-right: 290px; }
+         
+         /* Bir taraf çift sütun, diğer taraf tek sütun */
+-        .content-area.push-right-expanded.push-left { margin-left: 760px; margin-right: 390px; }
+-        .content-area.push-left-expanded.push-right { margin-right: 760px; margin-left: 390px; }
++        .content-area.push-right-expanded.push-left { margin-left: 530px; margin-right: 290px; }
++        .content-area.push-left-expanded.push-right { margin-right: 530px; margin-left: 290px; }
+         
+         /* İki taraf da çift sütun: hiç ekstra margin yok */
+-        .content-area.push-right-expanded.push-left-expanded { margin-left: 760px; margin-right: 760px; }
++        .content-area.push-right-expanded.push-left-expanded { margin-left: 530px; margin-right: 530px; }
+ 
+         .sidebar { display: none; }
+ 
+@@ -794,7 +794,7 @@
+             position: fixed;
+             top: 0;
+             bottom: 0;
+-            width: 380px;
++            width: 280px;
+             height: 100vh;
+             background: 
+                 linear-gradient(
+@@ -827,7 +827,7 @@
+         }
+         
+         .drawer.expanded {
+-            width: 750px;
++            width: 520px;
+         }
+         
+         .drawer::-webkit-scrollbar {
+@@ -1601,15 +1601,15 @@
+         /* ─── SERVER LIST ─── */
+         .server-list-header {
+             display: grid;
+-            grid-template-columns: minmax(180px, 2fr) minmax(120px, 1.3fr) minmax(120px, 1.3fr) minmax(100px, 1fr) minmax(160px, 1fr);
+-            gap: 0.7rem;
++            grid-template-columns: minmax(110px, 1.6fr) minmax(100px, 1.2fr) minmax(100px, 1.2fr) minmax(80px, 0.9fr) 210px;
++            gap: 0.85rem;
+             padding: 0.6rem 1rem;
+             background: var(--bg-primary);
+             backdrop-filter: blur(3px);
+             -webkit-backdrop-filter: blur(3px);
+             border-radius: 10px;
+             margin-bottom: 0.9rem;
+-            font-size: 0.82rem;
++            font-size: 0.88rem;
+             font-weight: 400;
+             letter-spacing: 1px;
+             color: var(--text-muted);
+@@ -1639,8 +1639,8 @@
+         .server-row {
+             position: relative;
+             display: grid;
+-            grid-template-columns: minmax(180px, 2fr) minmax(120px, 1.3fr) minmax(120px, 1.3fr) minmax(100px, 1fr) minmax(160px, 1fr);
+-            gap: 0.7rem;
++            grid-template-columns: minmax(110px, 1.6fr) minmax(100px, 1.2fr) minmax(100px, 1.2fr) minmax(80px, 0.9fr) 210px;
++            gap: 0.85rem;
+             padding: 0.6rem 1rem;
+             background: var(--bg-elevated);
+             backdrop-filter: blur(3px);

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { margin: 0; padding: 0; }
+.test-drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 380px;
+    background: red;
+    box-sizing: border-box;
+    padding: 1rem;
+    border: 5px solid yellow;
+}
+.test-card {
+    background: blue;
+    height: 100%;
+    border: 3px solid green;
+}
+</style>
+</head>
+<body>
+<div class="test-drawer">
+    <div class="test-card">
+        Content
+    </div>
+</div>
+<div style="margin-left: 400px; padding: 20px;">
+    Eğer kırmızı drawer tam ekranı kaplamazsa sorun var.
+    <br>Eğer yeşil border altta görünmüyorsa card problemi var.
+</div>
+</body>
+</html>

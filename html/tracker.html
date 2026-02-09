@@ -1,0 +1,35 @@
+<!-- TRACKER PAGE -->
+    <div class="page-content active" id="traderPage">
+        <div class="content-area" id="contentArea">
+            <div class="card">
+                <div class="tabs-container tabs-container--above-header">
+                    <div class="tabs" id="itemTabs"></div>
+                </div>
+                <div class="card-header">
+                    <h2 class="card-title">TRACK ITEMS</h2>
+                    <div class="header-refresh-wrap">
+                        <div class="refresh-info-row">
+                            <div class="refresh-cooldown-badge" id="refreshCooldownBadge"></div>
+                            <div class="refresh-credit-wrap">
+                                <div class="refresh-credit-badge" id="refreshCreditBadge">0 credits left.</div>
+                                <button class="refresh-credit-add-btn" type="button" title="Add credit">+</button>
+                            </div>
+                            <span class="item-showcase-info-icon" data-tooltip="Flipforge's database from the Auction House is updated every 10 to 60 minutes, so each refresh you make does not update the price, it only checks whether our database has been updated or not.">
+                                <img src="assets/info.svg" alt="" class="item-showcase-info-icon-img">
+                            </span>
+                            <button class="item-showcase-refresh-btn" id="refreshBtn" onclick="refreshCurrentItem()" title="Refresh">
+                                <img src="assets/refresh.svg" class="item-showcase-refresh-icon" alt="">
+                            </button>
+                        </div>
+                        <div class="refresh-message" id="refreshMessage"></div>
+                    </div>
+                </div>
+                <div id="tabContents">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <p class="empty-state-text">Search for an item to get started</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

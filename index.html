@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoW Auction House - Price Tracker</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Loading overlay - hidden when app is ready -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-logo-wrap">
+            <div class="loading-circle"></div>
+            <img src="assets/icon.svg" alt="" class="loading-logo">
+        </div>
+    </div>
+
+    <!-- Application Shell -->
+    <div id="app-container">
+        <div id="header-container"></div>
+        <div id="content-container"></div>
+
+        <button class="drawer-toggle drawer-toggle--shopping"  id="toggleShopping"  onclick="handleDrawerToggle('shopping')">
+            <img src="assets/shopping-white.svg" class="drawer-toggle-svg" alt="">
+        </button>
+        <button class="drawer-toggle drawer-toggle--inventory" id="toggleInventory" onclick="handleDrawerToggle('inventory')">
+            <img src="assets/inventory-white.svg" class="drawer-toggle-svg" alt="">
+        </button>
+
+        <div id="shopping-drawer-container"></div>
+        <div id="inventory-drawer-container"></div>
+        <div id="mobile-drawer-container"></div>
+        <div id="modals-container"></div>
+
+        <!-- Bottom Menu Bar -->
+        <div class="bottom-bar" id="bottomBar">
+            <button class="bottom-bar-btn bottom-bar-btn-page" id="bottomBarExplorer" onclick="switchPage('explorer')">EXPLORER</button>
+            <button class="bottom-bar-btn bottom-bar-btn-page active" id="bottomBarTracker" onclick="switchPage('trader')">TRACKER</button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         JavaScript Modules – loaded in dependency order
+         ═══════════════════════════════════════════════════ -->
+
+    <!-- 1. Foundation (no dependencies) -->
+    <script src="js/config.js"></script>
+    <script src="js/cache-loader.js"></script>
+    <script src="js/placeholder-data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/utils.js"></script>
+
+    <!-- 2. Services (depend on config / state / utils) -->
+    <script src="js/api.js"></script>
+    <script src="js/search.js"></script>
+
+    <!-- 3. UI layer (depend on state + utils) -->
+    <script src="js/ui.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/modules/refresh.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/shopping.js"></script>
+    <script src="js/servers.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/explorer.js"></script>
+
+    <!-- 4. Enhancements -->
+    <script src="js/sticky-showcase.js"></script>
+
+    <!-- 5. Entry point (must be last) -->
+    <script src="js/init.js"></script>
+
+    <!-- HTML Component Loader -->
+    <script>
+        async function loadComponent(containerId, componentPath) {
+            try {
+                const response = await fetch(componentPath);
+                if (!response.ok) throw new Error(`Failed to load ${componentPath}`);
+                document.getElementById(containerId).innerHTML = await response.text();
+            } catch (error) {
+                console.error(`[loader] ${componentPath}:`, error);
+            }
+        }
+
+        // Load all HTML fragments, then initialise app
+        (async function () {
+            let syncMode = false;
+            try { const s = localStorage.getItem('wowAHState'); if (s) syncMode = !!JSON.parse(s).syncMode; } catch(e){}
+            const shopPath = syncMode ? 'html/syncdrawer-shopping.html' : 'html/drawer-shopping.html';
+            const invPath  = syncMode ? 'html/syncdrawer-inventory.html' : 'html/drawer-inventory.html';
+            const [header, contentWrapper, tracker, explorer, shopping, inventory, mobileDrawer, modals] = await Promise.all([
+                fetch('html/header.html').then(r => r.text()),
+                fetch('html/content.html').then(r => r.text()),
+                fetch('html/tracker.html').then(r => r.text()),
+                fetch('html/explorer.html').then(r => r.text()),
+                fetch(shopPath).then(r => r.text()),
+                fetch(invPath).then(r => r.text()),
+                fetch('html/drawer-mobile.html').then(r => r.text()),
+                fetch('html/modals.html').then(r => r.text())
+            ]);
+            document.getElementById('header-container').innerHTML = header;
+            document.getElementById('content-container').innerHTML = contentWrapper;
+            document.getElementById('mainContainer').innerHTML = tracker + explorer;
+            document.getElementById('shopping-drawer-container').innerHTML = shopping;
+            document.getElementById('inventory-drawer-container').innerHTML = inventory;
+            document.getElementById('mobile-drawer-container').innerHTML = mobileDrawer;
+            document.getElementById('modals-container').innerHTML = modals;
+            console.log('All HTML components loaded');
+            if (typeof initializeApp === 'function') {
+                await initializeApp();
+                const overlay = document.getElementById('loading-overlay');
+                if (overlay) {
+                    overlay.classList.add('loading-overlay-fade');
+                    setTimeout(() => overlay.remove(), 400);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
